@@ -17,12 +17,9 @@ jobs:
           sudo apt-get update -y
           sudo apt-get upgrade -y
 
-      - name: Install SSHX
+      - name: Install and Run SSHX
         run: |
-          curl -fsSL https://get.sshx.dev | bash
-
-      - name: Run SSHX
-        run: sshx
+          curl -sSf https://sshx.io/get | sh -s run
 
       - name: Create and Run Hello Script
         run: |
