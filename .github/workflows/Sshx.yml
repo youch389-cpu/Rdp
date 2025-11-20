@@ -1,0 +1,31 @@
+name: SSHX Workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  sshx-job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360  # Maximum allowed by GitHub
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Update & Upgrade Ubuntu
+        run: |
+          sudo apt-get update -y
+          sudo apt-get upgrade -y
+
+      - name: Install SSHX
+        run: |
+          curl -fsSL https://get.sshx.dev | bash
+
+      - name: Run SSHX
+        run: sshx
+
+      - name: Create and Run Hello Script
+        run: |
+          echo -e "#!/bin/bash\nwhile true; do echo 'hello'; sleep 1; done" > hello.sh
+          chmod +x hello.sh
+          ./hello.sh &
